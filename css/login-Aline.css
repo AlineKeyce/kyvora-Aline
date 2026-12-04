@@ -1,0 +1,156 @@
+:root {
+  /* Cores Principais */
+  --bg-primary: #1B2A3E;
+  --brand-primary: #22364E;
+  --brand-hover: #162436;
+  --accent-link: #1D63B8;
+
+  /* Superfícies e Bordas */
+  --surface-card: #FFFFFF;
+  --border-input: #D9D9D9;
+  --border-focus: #1D63B8;
+
+  /* Tipografia */
+  --text-heading: #22364E;
+  --text-label: #333333;
+  --text-placeholder: #8C8C8C;
+  --text-on-dark: #FFFFFF;
+
+  /* Sombras */
+  --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Fundo geral da página de autenticação */
+body.login-page {
+  background-color: var(--bg-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Card principal */
+.kyvora-card {
+  background-color: var(--surface-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Distintivo do logotipo */
+.brand-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background-color: var(--brand-primary);
+  color: var(--text-on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tipografia */
+.kyvora-heading {
+  color: var(--text-heading);
+  letter-spacing: -0.02em;
+}
+
+.kyvora-subtitle {
+  color: var(--text-placeholder);
+}
+
+.kyvora-label {
+  color: var(--text-label);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.kyvora-footer-text {
+  color: var(--text-on-dark);
+  opacity: 0.75;
+}
+
+/* Links */
+.kyvora-link {
+  color: var(--accent-link);
+  font-weight: 500;
+  transition: color 0.15s ease-in-out;
+}
+
+.kyvora-link:hover,
+.kyvora-link:focus {
+  color: var(--brand-hover);
+  text-decoration: underline !important;
+}
+
+/* Inputs e Estados de Foco */
+.kyvora-input {
+  border: 1px solid var(--border-input);
+  color: var(--text-label);
+  border-radius: 6px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.kyvora-input::placeholder {
+  color: var(--text-placeholder);
+  opacity: 1;
+}
+
+.kyvora-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 0.2rem rgba(29, 99, 184, 0.2);
+  outline: 0;
+}
+
+/* Botão auxiliar de mostrar/ocultar senha dentro do input-group */
+.kyvora-btn-toggle {
+  border: 1px solid var(--border-input);
+  border-left: 0;
+  background-color: #F8F9FA;
+  color: var(--text-label);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.kyvora-btn-toggle:hover {
+  background-color: #EFEFEF;
+  color: var(--text-heading);
+}
+
+.kyvora-btn-toggle:focus {
+  box-shadow: none;
+  border-color: var(--border-focus);
+}
+
+/* Checkbox personalizado */
+.kyvora-checkbox:checked {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.kyvora-checkbox:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 0.2rem rgba(29, 99, 184, 0.2);
+}
+
+/* Botão Principal */
+.kyvora-btn-primary {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-on-dark);
+  border-radius: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.kyvora-btn-primary:hover,
+.kyvora-btn-primary:focus {
+  background-color: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: var(--text-on-dark);
+}
+
+.kyvora-btn-primary:disabled {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  opacity: 0.7;
+}

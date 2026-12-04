@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyvora — Acesso ao Sistema</title>
+  <!-- Bootstrap v5.0.2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <!-- Estilos Customizados -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+
+  <main class="container min-vh-100 d-flex align-items-center justify-content-center py-4">
+    <div class="row w-100 justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4">
+        
+        <div class="card kyvora-card border-0">
+          <div class="card-body p-4 p-sm-5">
+            
+            <!-- Cabeçalho / Identidade Visual -->
+            <div class="text-center mb-4">
+              <div class="brand-badge mx-auto mb-3" aria-hidden="true">
+                <!-- Ícone SVG representativo de monitoramento / hardware -->
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                  <polyline points="6 10 9 10 11 7 13 13 15 10 18 10"></polyline>
+                </svg>
+              </div>
+              <h1 class="h3 fw-bold kyvora-heading mb-1">Kyvora</h1>
+              <p class="small kyvora-subtitle mb-0">Monitoramento Preventivo de Ativos de TI</p>
+            </div>
+
+            <!-- Alerta de Feedback (oculto por padrão) -->
+            <div id="loginAlert" class="alert alert-danger d-none py-2 px-3 small" role="alert"></div>
+
+            <!-- Formulário de Login -->
+            <form id="loginForm" novalidate>
+              
+              <!-- Campo E-mail -->
+              <div class="mb-3">
+                <label for="emailInput" class="form-label kyvora-label">E-mail Institucional</label>
+                <input 
+                  type="email" 
+                  class="form-control kyvora-input" 
+                  id="emailInput" 
+                  name="email"
+                  placeholder="gestor@unidade.edu.br" 
+                  required
+                  autocomplete="username"
+                >
+                <div class="invalid-feedback">
+                  Por favor, informe um endereço de e-mail válido.
+                </div>
+              </div>
+
+              <!-- Campo Senha -->
+              <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label for="passwordInput" class="form-label kyvora-label mb-0">Senha</label>
+                  <a href="#" id="forgotPasswordLink" class="small kyvora-link text-decoration-none">Esqueceu a senha?</a>
+                </div>
+                <div class="input-group">
+                  <input 
+                    type="password" 
+                    class="form-control kyvora-input" 
+                    id="passwordInput" 
+                    name="password"
+                    placeholder="Digite sua senha" 
+                    required
+                    minlength="6"
+                    autocomplete="current-password"
+                  >
+                  <button 
+                    class="btn kyvora-btn-toggle" 
+                    type="button" 
+                    id="togglePasswordBtn"
+                    aria-label="Mostrar ou ocultar senha"
+                  >
+                    Mostrar
+                  </button>
+                  <div class="invalid-feedback">
+                    A senha deve conter no mínimo 6 caracteres.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lembrar acesso -->
+              <div class="mb-4 form-check">
+                <input type="checkbox" class="form-check-input kyvora-checkbox" id="rememberCheck">
+                <label class="form-check-label small kyvora-label" for="rememberCheck">
+                  Manter sessão conectada neste terminal
+                </label>
+              </div>
+
+              <!-- Botão Principal -->
+              <div class="d-grid">
+                <button type="submit" id="submitBtn" class="btn kyvora-btn-primary py-2 fw-bold">
+                  Entrar no Sistema
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+
+        <!-- Rodapé Institucional -->
+        <p class="text-center small kyvora-footer-text mt-4 mb-0">
+          &copy; 2026 Kyvora &bull; Gestão Inteligente de Infraestrutura Educacional
+        </p>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Simples para Recuperação de Senha (Bootstrap 5.0.2) -->
+  <div class="modal fade" id="recoveryModal" tabindex="-1" aria-labelledby="recoveryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content kyvora-card border-0">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title kyvora-heading fw-bold" id="recoveryModalLabel">Recuperação de Acesso</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small kyvora-label">
+            Informe seu e-mail institucional cadastrado. Enviaremos um link de redefinição de senha ou notificação ao suporte técnico da unidade.
+          </p>
+          <div class="mb-3">
+            <label for="recoveryEmail" class="form-label kyvora-label">E-mail</label>
+            <input type="email" class="form-control kyvora-input" id="recoveryEmail" placeholder="gestor@unidade.edu.br">
+          </div>
+          <div id="recoveryFeedback" class="small d-none"></div>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="sendRecoveryBtn" class="btn kyvora-btn-primary btn-sm px-3">Enviar Solicitação</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap v5.0.2 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+  <!-- Script Externo -->
+  <script src="js/script.js"></script>
+</body>
+</html>
